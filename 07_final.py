@@ -2,6 +2,7 @@ import cv2
 import numpy as np
 import tensorflow as tf
 import time # Added to handle timestamps for alerts
+import os
 
 # --- CONFIGURATION ---
 # Replace this with the IP address printed in your Arduino Serial Monitor
@@ -12,6 +13,12 @@ interpreter = tf.lite.Interpreter(model_path="potato_model.tflite")
 interpreter.allocate_tensors()
 input_details = interpreter.get_input_details()
 output_details = interpreter.get_output_details()
+
+# Create output folder for detected disease images
+output_folder = "detected_diseases"
+if not os.path.exists(output_folder):
+    os.makedirs(output_folder)
+    print(f"Created folder: {output_folder}")
 
 # 2. Define classes
 class_names = ['Early Blight', 'Late Blight', 'Healthy']    
@@ -59,7 +66,7 @@ while True:
             
             # Save a picture of the diseased leaf for the project report
             timestamp = time.strftime("%Y%m%d-%H%M%S")
-            filename = f"disease_detected_{timestamp}.jpg"
+            filename = os.path.join(output_folder, f"disease_detected_{timestamp}.jpg")
             cv2.imwrite(filename, frame)
             print(f"📸 Saved image as {filename}\n")
             
