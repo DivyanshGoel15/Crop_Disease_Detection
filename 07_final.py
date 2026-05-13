@@ -1,10 +1,9 @@
 import cv2
 import numpy as np
 import tensorflow as tf
-import time # Added to handle timestamps for alerts
+import time 
 import os
 
-# --- CONFIGURATION ---
 # Replace this with the IP address printed in your Arduino Serial Monitor
 ESP32_CAM_URL = "http://192.168.137.243:81/stream" 
 
