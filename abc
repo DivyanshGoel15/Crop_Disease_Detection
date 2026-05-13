@@ -1,0 +1,7 @@
+KGAT_96ab95cbdb4ba8ed3f6c8af1641121d0
+
+
+export KAGGLE_API_TOKEN=KGAT_96ab95cbdb4ba8ed3f6c8af1641121d0
+
+
+kaggle competitions list
